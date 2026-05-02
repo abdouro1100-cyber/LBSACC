@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TIMELESS HTTA - الطقم الصيفي الفاخر</title>
+    
+    <!-- Google Fonts: Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        },
+                        brand: {
+                            navy: '#2C3E50',
+                            black: '#1A1A1A',
+                            grey: '#6c7a89',
+                            cream: '#dccdb8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .hide-scroll::-webkit-scrollbar { display: none; }
+        .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Toast Animation */
+        @keyframes slideIn {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast-enter { animation: slideIn 0.3s ease-out forwards; }
+        .toast-exit { animation: fadeOut 0.3s ease-out forwards; }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Radio selection styling */
+        input[type="radio"]:checked + span {
+            color: #16a34a;
+        }
+        .delivery-option:has(input:checked) {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-primary-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gray-900 text-white text-xs sm:text-sm py-2 px-2 sm:px-4 animate-on-scroll is-visible z-50 relative">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-center sm:justify-between items-center gap-1.5 sm:gap-2 text-center sm:text-right">
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 w-full sm:w-auto">
+                <span class="flex items-center gap-1"><svg class="w-4 h-4 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> الدفع عند الاستلام</span>
+                <span class="hidden sm:inline text-gray-600">|</span>
+                <span class="flex items-center gap-1"><svg class="w-4 h-4 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> توصيل لـ 58 ولاية</span>
+            </div>
+            <div class="text-primary-400 font-bold tracking-wide">خصم حصري لفترة محدودة!</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer animate-on-scroll is-visible">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    <span class="font-bold text-xl sm:text-2xl tracking-wide text-gray-900 uppercase font-sans">TIMELESS HTTA</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-reverse space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">الرئيسية</a>
+                    <a href="#product" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">تسوق الآن</a>
+                    <a href="#features" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">المميزات</a>
+                </div>
+
+                <!-- Cart Icon -->
+                <div class="flex items-center animate-on-scroll is-visible">
+                    <a href="#orderFormSection" class="relative p-2 text-gray-600 hover:text-primary-600 transition-colors bg-gray-50 rounded-full sm:bg-transparent">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Section -->
+    <section id="product" class="py-6 sm:py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-0 sm:px-4 lg:px-8">
+            <div class="bg-white sm:rounded-3xl sm:shadow-xl overflow-hidden animate-on-scroll">
+                <!-- PC: Flex layout with Sticky left column. Mobile: Stacked -->
+                <div class="flex flex-col lg:flex-row lg:items-start">
+                    
+                    <!-- Product Images (Sticky on PC) -->
+                    <div class="w-full lg:w-1/2 p-4 sm:p-8 lg:p-10 flex flex-col items-center bg-gray-50/50 lg:sticky lg:top-24 z-10">
+                        <!-- Main Image -->
+                        <div class="w-full max-w-md lg:max-w-lg aspect-[3/4] sm:aspect-[4/5] rounded-2xl overflow-hidden mb-4 sm:mb-6 bg-white shadow-sm border border-gray-100 relative group animate-on-scroll delay-100">
+                            <img id="mainImage" src="WhatsApp Image 2026-05-02 at 22.27.08.jpeg" alt="طقم صيفي كحلي" class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105">
+                        </div>
+                        
+                        <!-- Thumbnails -->
+                        <div class="flex gap-2 sm:gap-3 justify-center w-full max-w-md lg:max-w-lg animate-on-scroll delay-200 overflow-x-auto hide-scroll pb-2">
+                            <!-- Navy -->
+                            <button onclick="changeProduct('navy')" class="thumbnail-btn active relative w-16 h-20 sm:w-20 sm:h-24 rounded-lg overflow-hidden border-2 border-primary-600 transition-all flex-shrink-0">
+                                <img src="WhatsApp Image 2026-05-02 at 22.27.08.jpeg" alt="كحلي" class="w-full h-full object-cover">
+                            </button>
+                            <!-- Black -->
+                            <button onclick="changeProduct('black')" class="thumbnail-btn relative w-16 h-20 sm:w-20 sm:h-24 rounded-lg overflow-hidden border-2 border-transparent hover:border-gray-300 transition-all flex-shrink-0">
+                                <img src="WhatsApp Image 2026-05-02 at 22.27.07 (1).jpeg" alt="أسود" class="w-full h-full object-cover">
+                            </button>
+                            <!-- Grey -->
+                            <button onclick="changeProduct('grey')" class="thumbnail-btn relative w-16 h-20 sm:w-20 sm:h-24 rounded-lg overflow-hidden border-2 border-transparent hover:border-gray-300 transition-all flex-shrink-0">
+                                <img src="WhatsApp Image 2026-05-02 at 22.27.08 (1).jpeg" alt="رمادي" class="w-full h-full object-cover">
+                            </button>
+                            <!-- Cream -->
+                            <button onclick="changeProduct('cream')" class="thumbnail-btn relative w-16 h-20 sm:w-20 sm:h-24 rounded-lg overflow-hidden border-2 border-transparent hover:border-gray-300 transition-all flex-shrink-0">
+                                <img src="WhatsApp Image 2026-05-02 at 22.42.55.jpeg" alt="بيج فاتح" class="w-full h-full object-cover">
+                            </button>
+                            <!-- Beige (Out of Stock) -->
+                            <button onclick="changeProduct('beige')" class="thumbnail-btn relative w-16 h-20 sm:w-20 sm:h-24 rounded-lg overflow-hidden border-2 border-transparent hover:border-gray-300 transition-all opacity-80 flex-shrink-0">
+                                <div class="absolute inset-0 bg-white/30 pointer-events-none z-10"></div>
+                                <span class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-red-600 text-white text-[10px] sm:text-[11px] font-bold px-1.5 py-0.5 rounded shadow-md pointer-events-none z-20 whitespace-nowrap">نفدت الكمية</span>
+                                <img src="WhatsApp Image 2026-05-02 at 22.27.07.jpeg" alt="بيج" class="w-full h-full object-cover">
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Details & Form -->
+                    <div class="w-full lg:w-1/2 p-5 sm:p-8 lg:p-12 flex flex-col justify-center">
+                        <div class="mb-2 flex items-center gap-2">
+                            <div class="flex text-yellow-400">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            </div>
+                            <span class="text-xs sm:text-sm text-gray-500">(128 تقييم)</span>
+                        </div>
+                        
+                        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4 animate-on-scroll">طقم TIMELESS HTTA الصيفي (قطعتين)</h1>
+                        <div class="flex items-end gap-2 sm:gap-3 mb-4 sm:mb-6 animate-on-scroll delay-100">
+                            <span class="text-2xl sm:text-3xl font-extrabold text-primary-600">3,600 د.ج</span>
+                            <span class="text-base sm:text-lg text-gray-400 line-through mb-0.5 sm:mb-1">5,200 د.ج</span>
+                            <span class="bg-red-100 text-red-600 text-[10px] sm:text-xs font-bold px-2 py-1 rounded-md mb-1.5 sm:mb-2">خصم حصري</span>
+                        </div>
+                        
+                        <p class="text-gray-600 text-sm sm:text-lg mb-5 sm:mb-6 leading-relaxed animate-on-scroll delay-100">
+                            ارتقِ بإطلالتك الصيفية مع هذا الطقم المكون من قميص بأزرار أمامية وياقة مفتوحة، وبنطال مريح بخصر مطاطي. مصنوع من نسيج يسمح بمرور الهواء ليمنحك الانتعاش طوال اليوم. 
+                        </p>
+
+                        <!-- Product Specs -->
+                        <div class="bg-gray-50 rounded-xl p-4 mb-6 sm:mb-8 border border-gray-100 animate-on-scroll delay-200">
+                            <h3 class="font-bold text-gray-900 mb-3 text-sm">مواصفات المنتج:</h3>
+                            <ul class="space-y-2 text-xs sm:text-sm text-gray-600">
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-primary-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> <span><strong>الخامة:</strong> 70% كتان طبيعي، 30% قطن لراحة مضاعفة وتقليل التجعد.</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-primary-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> <span><strong>القصة:</strong> Relaxed Fit (قصة واسعة ومريحة).</span></li>
+                                <li class="flex items-start gap-2"><svg class="w-4 h-4 text-primary-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> <span><strong>البنطال:</strong> خصر مطاطي مرن مع رباط داخلي وجيوب جانبية عميقة.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Color Selection -->
+                        <div class="mb-6 sm:mb-8 animate-on-scroll delay-200">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-sm font-bold text-gray-900">اللون: <span id="selectedColorText" class="text-primary-600 font-normal ml-1">أزرق كحلي</span></h3>
+                            </div>
+                            <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
+                                <button onclick="changeProduct('navy')" class="color-btn active relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1e293b] shadow-inner border-2 border-gray-200 ring-2 ring-primary-600 transition-all"></button>
+                                <button onclick="changeProduct('black')" class="color-btn relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#111111] shadow-inner border-2 border-gray-200 ring-2 ring-transparent hover:ring-gray-300 transition-all"></button>
+                                <button onclick="changeProduct('grey')" class="color-btn relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#64748b] shadow-inner border-2 border-gray-200 ring-2 ring-transparent hover:ring-gray-300 transition-all"></button>
+                                <button onclick="changeProduct('cream')" class="color-btn relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#dccdb8] shadow-inner border-2 border-gray-200 ring-2 ring-transparent hover:ring-gray-300 transition-all"></button>
+                                
+                                <!-- Beige Color Circle (Out of stock) -->
+                                <div class="relative cursor-pointer" onclick="changeProduct('beige')">
+                                    <button class="color-btn relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#d6d3d1] shadow-inner border-2 border-gray-200 ring-2 ring-transparent transition-all opacity-40 pointer-events-none"></button>
+                                    <span class="absolute -top-2 -right-3 sm:-right-4 bg-red-600 text-white text-[9px] font-bold px-1 py-0.5 rounded shadow pointer-events-none z-10 transform rotate-12">نفدت</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Size Selection -->
+                        <div class="mb-8 animate-on-scroll delay-300">
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-sm font-bold text-gray-900">المقاس: <span id="selectedSizeText" class="text-primary-600 font-normal ml-1">M</span></h3>
+                                <button class="text-xs sm:text-sm text-gray-500 underline hover:text-primary-600">دليل المقاسات</button>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                                <button onclick="selectSize('S', this)" class="size-btn py-2.5 sm:py-3 border rounded-xl text-center text-sm sm:text-base font-medium text-gray-700 hover:border-primary-600 hover:text-primary-600 transition-colors">S</button>
+                                <button onclick="selectSize('M', this)" class="size-btn py-2.5 sm:py-3 border-2 border-primary-600 rounded-xl text-center text-sm sm:text-base font-bold text-primary-700 bg-primary-50 transition-colors active-size">M</button>
+                                <button onclick="selectSize('L', this)" class="size-btn py-2.5 sm:py-3 border rounded-xl text-center text-sm sm:text-base font-medium text-gray-700 hover:border-primary-600 hover:text-primary-600 transition-colors">L</button>
+                                <button onclick="selectSize('XL', this)" class="size-btn py-2.5 sm:py-3 border rounded-xl text-center text-sm sm:text-base font-medium text-gray-700 hover:border-primary-600 hover:text-primary-600 transition-colors">XL</button>
+                            </div>
+                        </div>
+
+                        <!-- Order Form Section -->
+                        <div id="orderFormSection" class="bg-white border border-gray-200 shadow-sm rounded-2xl p-4 sm:p-6 mb-8 animate-on-scroll delay-300 scroll-mt-24">
+                            <div class="bg-primary-50 text-primary-700 px-3 sm:px-4 py-3 rounded-xl text-sm sm:text-base font-bold mb-6 text-center border border-primary-100 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+                                <span>🔥 عرض خاص:</span>
+                                <span>اطلب قطعتين واحصل على خصم 500 د.ج</span>
+                            </div>
+                            
+                            <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5 sm:w-6 sm:h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                معلومات التوصيل
+                            </h3>
+                            
+                            <form id="orderForm" class="space-y-4 sm:space-y-5">
+                                <!-- Quantity -->
+                                <div class="flex items-center justify-between bg-gray-50 p-2 sm:p-3 rounded-xl border border-gray-200">
+                                    <span class="font-medium text-sm sm:text-base text-gray-700">الكمية المطلوبة:</span>
+                                    <div class="flex items-center bg-white border border-gray-300 rounded-lg overflow-hidden h-10 sm:h-auto">
+                                        <button type="button" onclick="updateQty(-1)" class="px-3 sm:px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-primary-600 transition font-bold text-lg sm:text-xl">-</button>
+                                        <input type="number" id="qty" value="1" min="1" class="w-12 sm:w-16 text-center border-none focus:ring-0 text-base sm:text-lg font-bold text-gray-900 p-0 pointer-events-none bg-transparent" readonly>
+                                        <button type="button" onclick="updateQty(1)" class="px-3 sm:px-4 py-2 text-gray-600 hover:bg-gray-100 hover:text-primary-600 transition font-bold text-lg sm:text-xl">+</button>
+                                    </div>
+                                </div>
+
+                                <!-- User Info Fields -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">الاسم واللقب <span class="text-red-500">*</span></label>
+                                    <input type="text" id="customerName" name="name" required placeholder="الاسم الكامل" class="w-full px-4 py-2.5 sm:py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition text-sm sm:text-base">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">رقم الهاتف <span class="text-red-500">*</span></label>
+                                    <input type="tel" id="customerPhone" name="phone" required dir="ltr" placeholder="05XX XX XX XX" class="w-full px-4 py-2.5 sm:py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition text-right text-sm sm:text-base">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="col-span-1">
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">الولاية <span class="text-red-500">*</span></label>
+                                        <select id="customerWilaya" name="wilaya" required onchange="calculateTotal()" class="w-full px-4 py-2.5 sm:py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition bg-white cursor-pointer appearance-none text-sm sm:text-base">
+                                            <option value="">-- يرجى اختيار الولاية --</option>
+                                            <!-- سيتم ملؤها برمجياً -->
+                                        </select>
+                                    </div>
+                                    <div class="col-span-1">
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">البلدية <span class="text-red-500">*</span></label>
+                                        <input type="text" id="customerBaladiya" name="baladiya" required placeholder="البلدية" class="w-full px-4 py-2.5 sm:py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition text-sm sm:text-base">
+                                    </div>
+                                </div>
+                                
+                                <!-- Delivery Type Selection -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">طريقة التوصيل <span class="text-red-500">*</span></label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <!-- تم إضافة onclick هنا للتأكد من اختيار الراديو عند الضغط على المربع -->
+                                        <label class="border border-gray-300 rounded-xl p-3 flex flex-col cursor-pointer hover:border-primary-500 transition-colors delivery-option" id="homeOptionLabel" onclick="document.getElementById('radioHome').click();">
+                                            <div class="flex items-center gap-2 mb-1">
+                                                <input type="radio" id="radioHome" name="deliveryType" value="home" checked onchange="calculateTotal()" class="text-primary-600 focus:ring-primary-500 w-4 h-4">
+                                                <span class="font-bold text-sm sm:text-base text-gray-800">توصيل للمنزل</span>
+                                            </div>
+                                            <span id="homePriceDisplay" class="text-xs sm:text-sm text-gray-500 mr-6">اختر الولاية أولاً</span>
+                                        </label>
+                                        
+                                        <label class="border border-gray-300 rounded-xl p-3 flex flex-col cursor-pointer hover:border-primary-500 transition-colors delivery-option" id="deskOptionLabel" onclick="document.getElementById('radioDesk').click();">
+                                            <div class="flex items-center gap-2 mb-1">
+                                                <input type="radio" id="radioDesk" name="deliveryType" value="desk" onchange="calculateTotal()" class="text-primary-600 focus:ring-primary-500 w-4 h-4">
+                                                <span class="font-bold text-sm sm:text-base text-gray-800">توصيل للمكتب (Stop Desk)</span>
+                                            </div>
+                                            <span id="deskPriceDisplay" class="text-xs sm:text-sm text-gray-500 mr-6">اختر الولاية أولاً</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">الموقع بالضبط</label>
+                                    <textarea id="customerAddress" name="address" rows="2" placeholder="أدخل العنوان بالتفصيل لتسهيل التوصيل (اختياري)" class="w-full px-4 py-2.5 sm:py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition text-sm sm:text-base"></textarea>
+                                </div>
+
+                                <!-- Total & Submit -->
+                                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 sm:p-5 mt-6 space-y-3">
+                                    <div class="flex justify-between items-center text-gray-600 text-sm">
+                                        <span>سعر المنتجات:</span>
+                                        <span id="subTotalDisplay" class="font-bold text-gray-900">3,600 د.ج</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-gray-600 text-sm">
+                                        <span>تكلفة التوصيل:</span>
+                                        <span id="deliveryFeeDisplay" class="font-bold text-gray-900">--</span>
+                                    </div>
+                                    <div id="discountBadge" class="hidden flex justify-between items-center text-green-600 text-sm font-bold bg-green-100/60 px-3 py-2 rounded-lg">
+                                        <span>خصم الكمية المتعددة:</span>
+                                        <span id="discountValueDisplay">- 0 د.ج</span>
+                                    </div>
+                                    
+                                    <div class="border-t border-gray-200 pt-3 flex justify-between items-center">
+                                        <span class="text-gray-800 font-bold text-base sm:text-lg">الإجمالي للدفـــع:</span>
+                                        <span id="totalPrice" class="text-2xl sm:text-3xl font-extrabold text-primary-600">3,600 د.ج</span>
+                                    </div>
+                                    
+                                    <button type="button" id="submitBtn" onclick="submitOrder()" class="w-full bg-primary-600 hover:bg-primary-700 text-white py-3.5 sm:py-4 rounded-xl font-bold text-lg sm:text-xl shadow-lg shadow-primary-500/30 transition-all flex items-center justify-center gap-2 mt-4 transform active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed">
+                                        تأكيد الطلب 
+                                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Wholesale Banner -->
+                        <div class="bg-brand-navy rounded-2xl p-5 sm:p-6 text-center animate-on-scroll delay-300 relative overflow-hidden mb-8">
+                            <div class="absolute inset-0 bg-black/10"></div>
+                            <div class="relative z-10">
+                                <h3 class="text-white font-bold text-lg sm:text-xl mb-2">تجار التجزئة وأصحاب المحلات؟</h3>
+                                <p class="text-gray-300 text-xs sm:text-sm mb-4 sm:mb-5">نوفر أسعار تنافسية جداً للبيع بالجملة. تواصل معنا الآن لاكتشاف عروضنا.</p>
+                                <a href="https://wa.me/213784169820" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-2.5 sm:py-3 px-6 sm:px-8 rounded-xl transition-colors w-full sm:w-auto shadow-lg text-sm sm:text-base">
+                                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.347-.272.271-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                    تواصل عبر الواتساب
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Trust badges -->
+                        <div class="pt-4 sm:pt-6 border-t border-gray-100 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 text-xs sm:text-sm text-gray-700 justify-center sm:justify-start font-medium animate-on-scroll delay-300">
+                            <div class="flex items-center justify-center sm:justify-start gap-1.5"><svg class="w-4 h-4 sm:w-5 sm:h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> الدفع عند الاستلام</div>
+                            <div class="flex items-center justify-center sm:justify-start gap-1.5"><svg class="w-4 h-4 sm:w-5 sm:h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> توصيل لـ 58 ولاية</div>
+                            <div class="flex items-center justify-center sm:justify-start gap-1.5"><svg class="w-4 h-4 sm:w-5 sm:h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> إستبدال مجاني</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-12 sm:py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16 animate-on-scroll">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 sm:text-4xl">لماذا تختار طقم TIMELESS HTTA؟</h2>
+                <p class="mt-3 sm:mt-4 text-base sm:text-lg text-gray-500">صُمم بعناية ليلبي احتياجات الرجل العصري في فصل الصيف.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10 text-center">
+                <!-- Feature 1 -->
+                <div class="bg-gray-50 p-6 sm:p-8 rounded-2xl hover:shadow-lg transition-shadow animate-on-scroll">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto bg-primary-100 text-primary-600 rounded-full flex items-center justify-center mb-4 sm:mb-6">
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3">نسيج يسمح بالتنفس</h3>
+                    <p class="text-sm sm:text-base text-gray-600">مصنوع من مزيج الكتان الفاخر الذي يسمح بمرور الهواء ويحافظ على برودة جسمك حتى في الأيام شديدة الحرارة.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-gray-50 p-6 sm:p-8 rounded-2xl hover:shadow-lg transition-shadow animate-on-scroll delay-100">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto bg-primary-100 text-primary-600 rounded-full flex items-center justify-center mb-4 sm:mb-6">
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3">تصميم عصري متكامل</h3>
+                    <p class="text-sm sm:text-base text-gray-600">يأتي كطقم متكامل (قميص وبنطال) يوفر عليك عناء تنسيق الملابس، مع قصة مريحة وأنيقة في نفس الوقت.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-gray-50 p-6 sm:p-8 rounded-2xl hover:shadow-lg transition-shadow animate-on-scroll delay-200">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto bg-primary-100 text-primary-600 rounded-full flex items-center justify-center mb-4 sm:mb-6">
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3">عملي وسهل العناية</h3>
+                    <p class="text-sm sm:text-base text-gray-600">نسيج مقاوم للتجعد بشكل كبير مقارنة بالكتان التقليدي، ويمكن غسله في الغسالة بسهولة للاستخدام اليومي.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 pt-10 sm:pt-12 pb-6 sm:pb-8 text-gray-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 animate-on-scroll text-center">
+            <div class="flex flex-col items-center justify-center mb-6 sm:mb-8">
+                <div class="flex items-center gap-2 mb-4 sm:mb-6">
+                    <svg class="w-6 h-6 sm:w-8 sm:h-8 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    <span class="font-bold text-xl sm:text-2xl tracking-wide text-white uppercase font-sans">TIMELESS HTTA</span>
+                </div>
+                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed max-w-md mx-auto px-4">
+                    وجهتك الأولى للأناقة الصيفية. نقدم أزياء تجمع بين الراحة المطلقة والتصميم العصري الفاخر لضمان إطلالة "حطّة" تميزك.
+                </p>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6 sm:pt-8 flex flex-col items-center gap-3 sm:gap-4 text-xs sm:text-sm text-gray-500">
+                <div class="flex space-x-reverse space-x-6">
+                    <a href="#" class="hover:text-primary-500 transition">فيسبوك</a>
+                    <a href="#" class="hover:text-primary-500 transition">انستغرام</a>
+                    <a href="#" class="hover:text-primary-500 transition">تيك توك</a>
+                </div>
+                <p>&copy; 2026 TIMELESS HTTA. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-50 flex flex-col gap-2 sm:gap-3 w-[calc(100%-2rem)] sm:w-auto max-w-sm"></div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Delivery Rates Data (58 Wilayas)
+        const deliveryRates = {
+            "1": { name: "01 - أدرار", home: 1500, desk: 1000 },
+            "2": { name: "02 - الشلف", home: 800, desk: 500 },
+            "3": { name: "03 - الأغواط", home: 1000, desk: 700 },
+            "4": { name: "04 - أم البواقي", home: 900, desk: 500 },
+            "5": { name: "05 - باتنة", home: 900, desk: 500 },
+            "6": { name: "06 - بجاية", home: 850, desk: 500 },
+            "7": { name: "07 - بسكرة", home: 950, desk: 650 },
+            "8": { name: "08 - بشار", home: 1200, desk: 800 },
+            "9": { name: "09 - البليدة", home: 600, desk: 450 },
+            "10": { name: "10 - البويرة", home: 700, desk: 500 },
+            "11": { name: "11 - تمنراست", home: 1800, desk: 1200 },
+            "12": { name: "12 - تبسة", home: 900, desk: 500 },
+            "13": { name: "13 - تلمسان", home: 900, desk: 500 },
+            "14": { name: "14 - تيارت", home: 850, desk: 500 },
+            "15": { name: "15 - تيزي وزو", home: 700, desk: 500 },
+            "16": { name: "16 - الجزائر", home: 500, desk: 300 },
+            "17": { name: "17 - الجلفة", home: 1000, desk: 700 },
+            "18": { name: "18 - جيجل", home: 900, desk: 500 },
+            "19": { name: "19 - سطيف", home: 850, desk: 500 },
+            "20": { name: "20 - سعيدة", home: 900, desk: 500 },
+            "21": { name: "21 - سكيكدة", home: 900, desk: 500 },
+            "22": { name: "22 - سيدي بلعباس", home: 900, desk: 500 },
+            "23": { name: "23 - عنابة", home: 900, desk: 500 },
+            "24": { name: "24 - قالمة", home: 950, desk: 500 },
+            "25": { name: "25 - قسنطينة", home: 850, desk: 500 },
+            "26": { name: "26 - المدية", home: 700, desk: 500 },
+            "27": { name: "27 - مستغانم", home: 850, desk: 500 },
+            "28": { name: "28 - المسيلة", home: 850, desk: 500 },
+            "29": { name: "29 - معسكر", home: 850, desk: 500 },
+            "30": { name: "30 - ورقلة", home: 1100, desk: 800 },
+            "31": { name: "31 - وهران", home: 850, desk: 500 },
+            "32": { name: "32 - البيض", home: 1200, desk: 800 },
+            "33": { name: "33 - إليزي", home: 2000, desk: 1600 },
+            "34": { name: "34 - برج بوعريريج", home: 800, desk: 500 },
+            "35": { name: "35 - بومرداس", home: 600, desk: 400 },
+            "36": { name: "36 - الطارف", home: 950, desk: 600 },
+            "37": { name: "37 - تندوف", home: 1600, desk: 1100 },
+            "38": { name: "38 - تيسمسيلت", home: 900, desk: 500 },
+            "39": { name: "39 - الوادي", home: 1100, desk: 800 },
+            "40": { name: "40 - خنشلة", home: 950, desk: 600 },
+            "41": { name: "41 - سوق أهراس", home: 950, desk: 600 },
+            "42": { name: "42 - تيبازة", home: 600, desk: 400 },
+            "43": { name: "43 - ميلة", home: 900, desk: 500 },
+            "44": { name: "44 - عين الدفلى", home: 800, desk: 500 },
+            "45": { name: "45 - النعامة", home: 1200, desk: 800 },
+            "46": { name: "46 - عين تموشنت", home: 850, desk: 500 },
+            "47": { name: "47 - غرداية", home: 1100, desk: 700 },
+            "48": { name: "48 - غليزان", home: 850, desk: 500 },
+            "49": { name: "49 - تيميمون", home: 1400, desk: 1100 },
+            "50": { name: "50 - برج باجي مختار", home: 1800, desk: 1200 },
+            "51": { name: "51 - أولاد جلال", home: 1000, desk: 600 },
+            "52": { name: "52 - بني عباس", home: 1200, desk: 900 },
+            "53": { name: "53 - عين صالح", home: 1900, desk: 1300 },
+            "54": { name: "54 - عين قزام", home: 2000, desk: 1600 },
+            "55": { name: "55 - تقرت", home: 1100, desk: 700 },
+            "56": { name: "56 - جانت", home: 2200, desk: 1600 },
+            "57": { name: "57 - المغير", home: 1100, desk: 0 },
+            "58": { name: "58 - المنيعة", home: 1100, desk: 850 }
+        };
+
+        // Product Data
+        const products = {
+            navy: {
+                image: 'WhatsApp Image 2026-05-02 at 22.27.08.jpeg',
+                name: 'أزرق كحلي',
+                inStock: true
+            },
+            black: {
+                image: 'WhatsApp Image 2026-05-02 at 22.27.07 (1).jpeg',
+                name: 'أسود',
+                inStock: true
+            },
+            grey: {
+                image: 'WhatsApp Image 2026-05-02 at 22.27.08 (1).jpeg',
+                name: 'رمادي',
+                inStock: true
+            },
+            cream: {
+                image: 'WhatsApp Image 2026-05-02 at 22.42.55.jpeg',
+                name: 'بيج فاتح',
+                inStock: true
+            },
+            beige: {
+                image: 'WhatsApp Image 2026-05-02 at 22.27.07.jpeg',
+                name: 'بيج رملي',
+                inStock: false // OUT OF STOCK
+            }
+        };
+
+        // Initialize Wilayas list
+        document.addEventListener('DOMContentLoaded', () => {
+            const wilayaSelect = document.getElementById('customerWilaya');
+            for (const [id, data] of Object.entries(deliveryRates)) {
+                let option = document.createElement('option');
+                option.value = id;
+                option.textContent = data.name;
+                wilayaSelect.appendChild(option);
+            }
+        });
+
+        // Change Product Color/Image
+        function changeProduct(colorId) {
+            const product = products[colorId];
+
+            const mainImage = document.getElementById('mainImage');
+            mainImage.style.opacity = '0.5';
+            setTimeout(() => {
+                mainImage.src = product.image;
+                mainImage.style.opacity = '1';
+            }, 150);
+
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (!product.inStock) {
+                document.getElementById('selectedColorText').innerHTML = `<span class="text-gray-900">${product.name}</span> <span class="text-red-500 font-bold text-xs mr-2">(نفدت الكمية)</span>`;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'اللون المختار نفد من المخزون ❌';
+                submitBtn.className = "w-full bg-gray-400 text-white py-3.5 sm:py-4 rounded-xl font-bold text-lg sm:text-xl transition-all flex items-center justify-center gap-2 cursor-not-allowed opacity-80 mt-4";
+            } else {
+                document.getElementById('selectedColorText').innerHTML = product.name;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `تأكيد الطلب <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+                submitBtn.className = "w-full bg-primary-600 hover:bg-primary-700 text-white py-3.5 sm:py-4 rounded-xl font-bold text-lg sm:text-xl shadow-lg shadow-primary-500/30 transition-all flex items-center justify-center gap-2 transform active:scale-95 mt-4";
+            }
+
+            const thumbBtns = document.querySelectorAll('.thumbnail-btn');
+            const colorsList = ['navy', 'black', 'grey', 'cream', 'beige'];
+            thumbBtns.forEach((btn, index) => {
+                if (colorsList[index] === colorId) {
+                    btn.classList.add('border-primary-600');
+                    btn.classList.remove('border-transparent', 'hover:border-gray-300');
+                } else {
+                    btn.classList.remove('border-primary-600');
+                    btn.classList.add('border-transparent', 'hover:border-gray-300');
+                }
+            });
+
+            const colorBtns = document.querySelectorAll('.color-btn');
+            colorBtns.forEach((btn, index) => {
+                if (colorsList[index] === colorId) {
+                    btn.classList.add('ring-primary-600');
+                    btn.classList.remove('ring-transparent', 'hover:ring-gray-300');
+                } else {
+                    btn.classList.remove('ring-primary-600');
+                    btn.classList.add('ring-transparent', 'hover:ring-gray-300');
+                }
+            });
+        }
+
+        // Change Size
+        function selectSize(size, element) {
+            document.getElementById('selectedSizeText').innerText = size;
+            const sizeBtns = document.querySelectorAll('.size-btn');
+            sizeBtns.forEach(btn => {
+                btn.classList.remove('border-primary-600', 'border-2', 'text-primary-700', 'bg-primary-50', 'font-bold');
+                btn.classList.add('border', 'text-gray-700', 'font-medium');
+            });
+            element.classList.remove('border', 'text-gray-700', 'font-medium');
+            element.classList.add('border-primary-600', 'border-2', 'text-primary-700', 'bg-primary-50', 'font-bold');
+        }
+
+        // Quantity controls
+        function updateQty(change) {
+            const input = document.getElementById('qty');
+            let val = parseInt(input.value) + change;
+            if (val < 1) val = 1;
+            input.value = val;
+            calculateTotal();
+        }
+
+        // --- Pricing Logic ---
+        const basePrice = 3600;
+        
+        function calculateTotal() {
+            const qty = parseInt(document.getElementById('qty').value);
+            let productTotal = basePrice * qty;
+            
+            // Quantity Discount
+            let productDiscount = 0;
+            const discountBadge = document.getElementById('discountBadge');
+            
+            if (qty >= 2) {
+                productDiscount = 500 * Math.floor(qty / 2);
+                productTotal -= productDiscount;
+                document.getElementById('discountValueDisplay').innerText = `- ${productDiscount} د.ج`;
+                discountBadge.classList.remove('hidden');
+                discountBadge.classList.add('flex');
+            } else {
+                discountBadge.classList.add('hidden');
+                discountBadge.classList.remove('flex');
+            }
+            
+            document.getElementById('subTotalDisplay').innerText = productTotal.toLocaleString('en-US') + ' د.ج';
+
+            // Delivery logic
+            const wilayaSelect = document.getElementById('customerWilaya');
+            let deliveryTypeChecked = document.querySelector('input[name="deliveryType"]:checked');
+            let deliveryType = deliveryTypeChecked ? deliveryTypeChecked.value : 'home';
+            let deliveryFee = 0;
+
+            if (wilayaSelect.value !== "") {
+                const rates = deliveryRates[wilayaSelect.value];
+                
+                // الخصم مخفي يتم تطبيقه برمجياً فقط للتوصيل للمنزل
+                let homeFee = Math.max(0, rates.home - 300); 
+                let deskFee = rates.desk;
+
+                // Update UI text for delivery options
+                document.getElementById('homePriceDisplay').innerText = homeFee + ' د.ج';
+
+                if (deskFee === 0) {
+                     document.getElementById('deskPriceDisplay').innerText = 'غير متوفر للولاية';
+                     document.getElementById('deskOptionLabel').classList.add('opacity-50', 'pointer-events-none');
+                     if(deliveryType === 'desk') {
+                         document.getElementById('radioHome').checked = true;
+                         deliveryType = 'home';
+                     }
+                } else {
+                     document.getElementById('deskPriceDisplay').innerText = deskFee + ' د.ج';
+                     document.getElementById('deskOptionLabel').classList.remove('opacity-50', 'pointer-events-none');
+                }
+
+                deliveryFee = (deliveryType === 'home') ? homeFee : deskFee;
+                document.getElementById('deliveryFeeDisplay').innerText = '+' + deliveryFee + ' د.ج';
+            } else {
+                document.getElementById('homePriceDisplay').innerText = 'اختر الولاية أولاً';
+                document.getElementById('deskPriceDisplay').innerText = 'اختر الولاية أولاً';
+                document.getElementById('deliveryFeeDisplay').innerText = '--';
+            }
+            
+            // Final Total
+            let finalTotal = productTotal + deliveryFee;
+            document.getElementById('totalPrice').innerText = finalTotal.toLocaleString('en-US') + ' د.ج';
+        }
+
+        // --- Google Sheets URL ---
+        // ضع الرابط الخاص بك بين علامتي التنصيص هنا
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbw9H4pvMBAR5ai-Zy9uk2donZZGeFNUW3gLq1R3Y3zcLsFjR0jaA_sfTtBn9m4B00GAOQ/exec';
+
+        // Submit Order
+        function submitOrder() {
+            const form = document.getElementById('orderForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const wilayaId = document.getElementById('customerWilaya').value;
+            const baladiya = document.getElementById('customerBaladiya').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+
+            if(!name || !phone || !wilayaId || !baladiya) {
+                showToast("الرجاء ملء جميع الحقول المطلوبة (الاسم، الهاتف، الولاية، البلدية).");
+                return;
+            }
+
+            const qty = document.getElementById('qty').value;
+            const size = document.getElementById('selectedSizeText').innerText;
+            const color = document.getElementById('selectedColorText').innerText.replace(/<[^>]*>?/gm, ''); 
+            const total = document.getElementById('totalPrice').innerText;
+            
+            // استخراج اسم الولاية ونوع التوصيل بشكل سليم لإرسالها لـ Google Sheets
+            const wilayaName = deliveryRates[wilayaId].name;
+            const deliveryTypeNode = document.querySelector('input[name="deliveryType"]:checked');
+            const deliveryMethodStr = (deliveryTypeNode && deliveryTypeNode.value === 'home') ? 'للمنزل' : 'للمكتب';
+
+            const originalBtnContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> جاري الإرسال...';
+            submitBtn.disabled = true;
+
+            if(scriptURL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                setTimeout(() => {
+                    showToast("تنبيه للمطور: الرجاء ربط الصفحة بـ Google Sheets ليعمل الإرسال فعلياً.");
+                    submitBtn.innerHTML = originalBtnContent;
+                    submitBtn.disabled = false;
+                }, 1500);
+                return;
+            }
+
+            let formData = new FormData();
+            formData.append('name', name);
+            formData.append('phone', phone);
+            // سيتم إرسال الولاية بهذا الشكل: "16 - الجزائر (للمنزل)"
+            formData.append('wilaya', wilayaName + ' (' + deliveryMethodStr + ')');
+            formData.append('baladiya', baladiya);
+            formData.append('address', address);
+            formData.append('color', color);
+            formData.append('size', size);
+            formData.append('qty', qty);
+            formData.append('total', total);
+
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => {
+                    showToast("تم تأكيد طلبك بنجاح! سنتصل بك قريباً لتأكيد التوصيل.");
+                    form.reset();
+                    updateQty(1 - parseInt(document.getElementById('qty').value));
+                    calculateTotal();
+                    submitBtn.innerHTML = originalBtnContent;
+                    submitBtn.disabled = false;
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    showToast("حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.");
+                    submitBtn.innerHTML = originalBtnContent;
+                    submitBtn.disabled = false;
+                });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = 'bg-gray-900 text-white px-4 sm:px-6 py-3 sm:py-4 rounded-xl shadow-2xl flex items-center gap-2 sm:gap-3 toast-enter pointer-events-auto text-sm sm:text-base';
+            toast.innerHTML = `
+                <div class="bg-primary-500 rounded-full p-1 flex-shrink-0">
+                    <svg class="w-3 h-3 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <p class="font-medium">${message}</p>
+            `;
+            
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-exit');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Scroll Animation & Setup
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+                observer.observe(el);
+            });
+            
+            // Initial total calculation
+            calculateTotal();
+        });
+    </script>
+</body>
+</html>
